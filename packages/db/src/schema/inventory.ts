@@ -1,0 +1,18 @@
+import { integer, sqliteTable, text, real } from "drizzle-orm/sqlite-core";
+
+export const product = sqliteTable("product", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  description: text("description").notNull(),
+  createdAt: integer("created_at", { mode: "timestamp" }).notNull(),
+  updatedAt: integer("updated_at", { mode: "timestamp" }).notNull(),
+});
+
+export const productBatch = sqliteTable("product_batch", {
+  id: text("id").primaryKey(),
+  quantity: real("quantity"),
+  costUs: integer("cost_us_cents"),
+  exchangeRateCents: integer("exchange_rate_cents"),
+  createdAt: integer("created_at", { mode: "timestamp" }).notNull(),
+  updatedAt: integer("updated_at", { mode: "timestamp" }).notNull(),
+});
