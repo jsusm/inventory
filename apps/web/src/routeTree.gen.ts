@@ -12,7 +12,9 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ProductCreateRouteImport } from './routes/product.create'
 import { Route as ProductProductIdRouteImport } from './routes/product.$productId'
+import { Route as ProductUpdateProductIdRouteImport } from './routes/product.update.$productId'
 
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
@@ -29,9 +31,19 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProductCreateRoute = ProductCreateRouteImport.update({
+  id: '/product/create',
+  path: '/product/create',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductProductIdRoute = ProductProductIdRouteImport.update({
   id: '/product/$productId',
   path: '/product/$productId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductUpdateProductIdRoute = ProductUpdateProductIdRouteImport.update({
+  id: '/product/update/$productId',
+  path: '/product/update/$productId',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -40,12 +52,16 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof DashboardRoute
   '/login': typeof LoginRoute
   '/product/$productId': typeof ProductProductIdRoute
+  '/product/create': typeof ProductCreateRoute
+  '/product/update/$productId': typeof ProductUpdateProductIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRoute
   '/login': typeof LoginRoute
   '/product/$productId': typeof ProductProductIdRoute
+  '/product/create': typeof ProductCreateRoute
+  '/product/update/$productId': typeof ProductUpdateProductIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +69,34 @@ export interface FileRoutesById {
   '/dashboard': typeof DashboardRoute
   '/login': typeof LoginRoute
   '/product/$productId': typeof ProductProductIdRoute
+  '/product/create': typeof ProductCreateRoute
+  '/product/update/$productId': typeof ProductUpdateProductIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dashboard' | '/login' | '/product/$productId'
+  fullPaths:
+    | '/'
+    | '/dashboard'
+    | '/login'
+    | '/product/$productId'
+    | '/product/create'
+    | '/product/update/$productId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dashboard' | '/login' | '/product/$productId'
-  id: '__root__' | '/' | '/dashboard' | '/login' | '/product/$productId'
+  to:
+    | '/'
+    | '/dashboard'
+    | '/login'
+    | '/product/$productId'
+    | '/product/create'
+    | '/product/update/$productId'
+  id:
+    | '__root__'
+    | '/'
+    | '/dashboard'
+    | '/login'
+    | '/product/$productId'
+    | '/product/create'
+    | '/product/update/$productId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +104,8 @@ export interface RootRouteChildren {
   DashboardRoute: typeof DashboardRoute
   LoginRoute: typeof LoginRoute
   ProductProductIdRoute: typeof ProductProductIdRoute
+  ProductCreateRoute: typeof ProductCreateRoute
+  ProductUpdateProductIdRoute: typeof ProductUpdateProductIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -92,11 +131,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/product/create': {
+      id: '/product/create'
+      path: '/product/create'
+      fullPath: '/product/create'
+      preLoaderRoute: typeof ProductCreateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/product/$productId': {
       id: '/product/$productId'
       path: '/product/$productId'
       fullPath: '/product/$productId'
       preLoaderRoute: typeof ProductProductIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/product/update/$productId': {
+      id: '/product/update/$productId'
+      path: '/product/update/$productId'
+      fullPath: '/product/update/$productId'
+      preLoaderRoute: typeof ProductUpdateProductIdRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -107,6 +160,8 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardRoute: DashboardRoute,
   LoginRoute: LoginRoute,
   ProductProductIdRoute: ProductProductIdRoute,
+  ProductCreateRoute: ProductCreateRoute,
+  ProductUpdateProductIdRoute: ProductUpdateProductIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

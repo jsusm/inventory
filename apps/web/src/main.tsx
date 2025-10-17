@@ -9,6 +9,7 @@ const router = createRouter({
   routeTree,
   defaultPreload: "intent",
   defaultPendingComponent: () => <Loader />,
+  defaultViewTransition: true,
   context: { orpc, queryClient },
   Wrap({ children }: { children: React.ReactNode }) {
     return (

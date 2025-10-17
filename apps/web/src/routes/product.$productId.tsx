@@ -1,6 +1,6 @@
 /** biome-ignore-all lint/style/noMagicNumbers: Pass from cents to dollar */
-import { useQuery } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
   Table,
   TableBody,
@@ -9,12 +9,16 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { orpc } from "@/utils/orpc";
 import {
   currencyFormatterBs,
   currencyFormatterUS,
   dateFormatter,
 } from "@/lib/formatters";
+import { orpc } from "@/utils/orpc";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { LucideTrash } from "lucide-react";
+import AlertDialogDestructive from "@/components/delete-dialog";
+import AlertDestructuveDialog from "@/components/delete-dialog";
 
 export const Route = createFileRoute("/product/$productId")({
   component: RouteComponent,
@@ -22,6 +26,11 @@ export const Route = createFileRoute("/product/$productId")({
 
 function RouteComponent() {
   const params = Route.useParams();
+  const navigate = useNavigate();
+
+  const deleteMutation = useMutation(
+    orpc.products.deleteProduct.mutationOptions()
+  );
 
   const productInfo = useQuery(
     orpc.products.getProduct.queryOptions({ input: { id: params.productId } })
@@ -47,11 +56,36 @@ function RouteComponent() {
       ),
     },
   ];
+
+  const handleDeleteProduct = () => {
+    deleteMutation.mutate({ id: params.productId });
+    navigate({ to: "/dashboard" });
+  };
   return (
     <div className="mx-auto my-8 w-full max-w-[1200px] space-y-8">
-      <div>
-        <h1 className="font-bold text-4xl">{productInfo.data?.name}</h1>
-        <p className="text-muted-foreground">{productInfo.data?.description}</p>
+      <div className="flex justify-between items-center">
+        <div>
+          <h1 className="font-bold text-4xl">{productInfo.data?.name}</h1>
+          <p className="text-muted-foreground">
+            {productInfo.data?.description}
+          </p>
+        </div>
+        <div className="flex gap-2">
+          <Link
+            to="/product/update/$productId"
+            params={{ productId: params.productId }}
+            className={buttonVariants({ variant: "secondary" })}
+          >
+            Update
+          </Link>
+          <AlertDestructuveDialog
+            onAccept={handleDeleteProduct}
+            title="Are you Shure"
+            description="All the information will be permanently deleted, and the information related to this product like batches will be deleted as well"
+          >
+            Delete
+          </AlertDestructuveDialog>
+        </div>
       </div>
       <div className="grid gap-12 md:grid-cols-2">
         <div className="space-y-4">
