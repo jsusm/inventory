@@ -1,4 +1,4 @@
-import { integer, sqliteTable, text, real } from "drizzle-orm/sqlite-core";
+import { integer, real, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 export const product = sqliteTable("product", {
   id: text("id").primaryKey(),
@@ -10,9 +10,9 @@ export const product = sqliteTable("product", {
 
 export const productBatch = sqliteTable("product_batch", {
   id: text("id").primaryKey(),
-  quantity: real("quantity"),
-  costUs: integer("cost_us_cents"),
-  exchangeRateCents: integer("exchange_rate_cents"),
+  quantity: real("quantity").notNull(),
+  costUs: integer("cost_us_cents").notNull(),
+  exchangeRateCents: integer("exchange_rate_cents").notNull(),
   productId: text("product_id")
     .references(() => product.id, { onDelete: "cascade" })
     .notNull(),

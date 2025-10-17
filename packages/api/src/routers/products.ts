@@ -1,10 +1,10 @@
 import { db } from "@inventory/db";
-import { eq } from "drizzle-orm";
 import { product } from "@inventory/db/schema/inventory";
-import { protectedProcedure } from "..";
+import { eq } from "drizzle-orm";
 import { v4 as uuidv4 } from "uuid";
 // biome-ignore lint/performance/noNamespaceImport: for zod it's ok
 import * as z from "zod";
+import { protectedProcedure } from "..";
 
 const MINIMUM_PRODUCT_NAME_LENGTH = 3;
 const PRODUCT_LIST_LIMIT = 100;
