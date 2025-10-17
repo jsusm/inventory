@@ -3,7 +3,7 @@ import { integer, sqliteTable, text, real } from "drizzle-orm/sqlite-core";
 export const product = sqliteTable("product", {
   id: text("id").primaryKey(),
   name: text("name").notNull(),
-  description: text("description").notNull(),
+  description: text("description"),
   createdAt: integer("created_at", { mode: "timestamp" }).notNull(),
   updatedAt: integer("updated_at", { mode: "timestamp" }).notNull(),
 });
