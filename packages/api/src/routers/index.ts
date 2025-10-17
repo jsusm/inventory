@@ -1,7 +1,7 @@
 import type { RouterClient } from "@orpc/server";
 import { protectedProcedure, publicProcedure } from "../index";
-import { productRoute } from "./products";
 import { productBatchRoute } from "./product-batch";
+import { productRoute } from "./products";
 
 export const appRouter = {
   healthCheck: publicProcedure.handler(() => "OK"),

@@ -18,9 +18,9 @@ export const getProduct = protectedProcedure
   .handler(async ({ input }) => {
     const batchesInfo = await db
       .select({
-        availableStock: sql`SUM(${productBatch.quantity})`,
-        stockCost: sql`SUM(${productBatch.costUs})`,
-        stockCostBs: sql`SUM((${productBatch.costUs} * ${productBatch.exchangeRateCents}) / 100)`,
+        availableStock: sql<number>`SUM(${productBatch.quantity})`,
+        stockCost: sql<number>`SUM(${productBatch.costUs})`,
+        stockCostBs: sql<number>`SUM((${productBatch.costUs} * ${productBatch.exchangeRateCents}) / 100)`,
       })
       .from(productBatch)
       .where(eq(productBatch.productId, input.id));
