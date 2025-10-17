@@ -1,6 +1,6 @@
 import { db } from "@inventory/db";
-import { product } from "@inventory/db/schema/inventory";
-import { eq } from "drizzle-orm";
+import { product, productBatch } from "@inventory/db/schema/inventory";
+import { eq, sql } from "drizzle-orm";
 import { v4 as uuidv4 } from "uuid";
 // biome-ignore lint/performance/noNamespaceImport: for zod it's ok
 import * as z from "zod";
@@ -8,6 +8,30 @@ import { protectedProcedure } from "..";
 
 const MINIMUM_PRODUCT_NAME_LENGTH = 3;
 const PRODUCT_LIST_LIMIT = 100;
+
+export const getProduct = protectedProcedure
+  .input(
+    z.object({
+      id: z.uuidv4(),
+    })
+  )
+  .handler(async ({ input }) => {
+    const batchesInfo = await db
+      .select({
+        availableStock: sql`SUM(${productBatch.quantity})`,
+        stockCost: sql`SUM(${productBatch.costUs})`,
+        stockCostBs: sql`SUM((${productBatch.costUs} * ${productBatch.exchangeRateCents}) / 100)`,
+      })
+      .from(productBatch)
+      .where(eq(productBatch.productId, input.id));
+
+    const productInfo = await db
+      .select()
+      .from(product)
+      .where(eq(product.id, input.id));
+
+    return { ...productInfo[0], ...batchesInfo[0] };
+  });
 
 export const listProducts = protectedProcedure.handler(async () => {
   const products = await db.select().from(product).limit(PRODUCT_LIST_LIMIT);
@@ -40,7 +64,7 @@ export const updateProduct = protectedProcedure
         desc: z.string(),
       })
       .partial()
-      .and(z.object({ id: z.string() }))
+      .and(z.object({ id: z.uuidv4() }))
   )
   .handler(async ({ input }) => {
     await db
@@ -56,7 +80,7 @@ export const updateProduct = protectedProcedure
 export const deleteProduct = protectedProcedure
   .input(
     z.object({
-      id: z.string(),
+      id: z.uuidv4(),
     })
   )
   .handler(async ({ input }) => {
@@ -64,6 +88,7 @@ export const deleteProduct = protectedProcedure
   });
 
 export const productRoute = {
+  getProduct,
   createProduct,
   updateProduct,
   listProducts,
