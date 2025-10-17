@@ -13,6 +13,9 @@ export const productBatch = sqliteTable("product_batch", {
   quantity: real("quantity"),
   costUs: integer("cost_us_cents"),
   exchangeRateCents: integer("exchange_rate_cents"),
+  productId: text("product_id")
+    .references(() => product.id, { onDelete: "cascade" })
+    .notNull(),
   createdAt: integer("created_at", { mode: "timestamp" }).notNull(),
   updatedAt: integer("updated_at", { mode: "timestamp" }).notNull(),
 });

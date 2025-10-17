@@ -15,6 +15,13 @@
       "when": 1760669097740,
       "tag": "0001_certain_prodigy",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1760670012361,
+      "tag": "0002_smooth_wallow",
+      "breakpoints": true
     }
   ]
 }

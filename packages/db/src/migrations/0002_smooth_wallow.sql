@@ -1,0 +1,1 @@
+ALTER TABLE `product_batch` ADD `product_id` text NOT NULL REFERENCES product(id);
