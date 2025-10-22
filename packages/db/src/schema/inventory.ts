@@ -11,6 +11,7 @@ export const product = sqliteTable("product", {
 export const productBatch = sqliteTable("product_batch", {
   id: text("id").primaryKey(),
   quantity: real("quantity").notNull(),
+  quantityUsed: real("quantity").notNull().default(0),
   costUs: integer("cost_us_cents").notNull(),
   exchangeRateCents: integer("exchange_rate_cents").notNull(),
   productId: text("product_id")
